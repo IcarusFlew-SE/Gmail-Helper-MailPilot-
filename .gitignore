@@ -1,0 +1,21 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and runtime data: these live in %LOCALAPPDATA%\MailPilot\, never in the repo.
+# Listed here too in case one is ever copied in by mistake.
+credentials.json
+client_secret*.json
+token.json
+token.dpapi
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+digest-*.html
+CLAUDE.md

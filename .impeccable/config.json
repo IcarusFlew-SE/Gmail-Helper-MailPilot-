@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/oauth-pages/*.html"
+        ],
+        "createdAt": "2026-12-01T03:50:27.784Z",
+        "reason": "Claude: detector mixes light/dark tokens from external style.css; per-mode AA verified by calculation (muted 6.4:1 light, 8.6:1 dark) and Edge screenshots in both modes"
+      }
+    ]
+  }
+}

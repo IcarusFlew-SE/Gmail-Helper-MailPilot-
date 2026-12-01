@@ -1,0 +1,84 @@
+/* MailPilot public pages. Airmail-envelope identity; system fonts only so the privacy page loads nothing from third parties. */
+:root {
+  color-scheme: light dark;
+  --paper: #f6f8fc;
+  --card: #ffffff;
+  --ink: #16213e;
+  --muted: #4f5b78;
+  --blue: #2140a8;
+  --red: #d62839;
+  --rule: #dde3f0;
+  --display: "Palatino Linotype", Palatino, "Iowan Old Style", "Book Antiqua", Georgia, serif;
+  --text: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1630;
+    --card: #17204a;
+    --ink: #e8ecf7;
+    --muted: #aab4d4;
+    --blue: #9db1ff;
+    --red: #ff6b7a;
+    --rule: #2a3566;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 3.5rem 1rem 4rem; }
+
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.5rem, 7vw, 3.5rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.6rem; margin: 2.75rem 0 0.5rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+li::marker { color: var(--red); }
+code { font-size: 0.9em; overflow-wrap: anywhere; }
+
+a { color: var(--blue); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+
+.lede { font-size: 1.25rem; color: var(--muted); margin-bottom: 2rem; }
+.app { font-family: var(--display); font-size: 1.25rem; color: var(--blue); margin: 0 0 0.25rem; }
+.app a { text-decoration: none; }
+
+/* The one bold element: an airmail-striped envelope around the summary. */
+.envelope {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: repeating-linear-gradient(-45deg,
+    var(--red) 0 1rem, var(--card) 1rem 1.5rem, var(--blue) 1.5rem 2.5rem, var(--card) 2.5rem 3rem);
+  margin: 0 0 2.5rem;
+}
+.envelope > div { background: var(--card); border-radius: 0.25rem; padding: 1.5rem 1.5rem 0.75rem; }
+.envelope h2 { margin-top: 0; font-size: 1.35rem; }
+.envelope ul { list-style: none; padding: 0; }
+.envelope li { padding-left: 1.75rem; position: relative; margin-bottom: 0.6rem; }
+.envelope li::before { content: "\2713"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--card);
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.button:hover { text-decoration: underline; }
+
+footer { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+footer p { margin-bottom: 0.4rem; }
+
+@media print {
+  .envelope { background: none; border: 2px solid #000; }
+  body { background: #fff; color: #000; }
+}
